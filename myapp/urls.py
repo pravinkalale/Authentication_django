@@ -8,4 +8,6 @@ urlpatterns = [
     path('profilesave',views.profilesave),
     path("signin",views.signin),
     path("signcheck",views.signcheck),
+    path("reset", views.reset),
+    path("reset_pass", views.reset_pass),
 ]

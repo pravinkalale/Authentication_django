@@ -51,4 +51,20 @@ def signout(request):
     return HttpResponse("Logout Successfully")
             
         
-    
+def reset(request):
+    return render(request, "reset.html")
+
+def reset_pass(request):
+    if request.method=="POST":
+        us=request.POST["username"]
+        op=request.POST["old_password"]
+        np=request.POST["new_password"]
+        
+        data=authenticate(username=us, password=op)
+        if data:
+            data.set_password(np)
+            data.save()
+            
+            return HttpResponse("Password Reset Successfully")
+        else:
+            return HttpResponse("failed")

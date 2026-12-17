@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>password reset form</h1>
+    <form action="reset_pass" method="POST">
+        {% csrf_token %}
+        
+        <input type="email" name="username" placeholder="enter your username">
+        <br><br>
+        <input type="password" name="old_password" placeholder="enter your old password">
+        <br><br>
+        <input type="password" name="new_password" placeholder="enter your new password">
+        <br><br>
+        <button>Reset</button>
+    </form>
+</body>
+</html>
