@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+</head>
+<body>
+
+    <h1>Welcome to Dashboard!</h1>
+
+    <h3>User Details</h3>
+
+    <p>First Name: {{ request.user.first_name }}</p>
+    <p>Last Name: {{ request.user.last_name }}</p>
+    <p>Username: {{ request.user.username }}</p>
+
+    <a href="/signout">Logout</a>
+
+</body>
+</html>

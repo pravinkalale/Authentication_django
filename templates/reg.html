@@ -9,7 +9,7 @@
     <h1>Registration form</h1>
     <form action="profilesave" method="POST">
         {% csrf_token %}
-        <input type="text" name="first_name">
+        <input type="text" name="first_name", placeholder="enter your first name">
         <br><br>
         <input type="text" name="last_name" placeholder="enter your last name">
         <br><br>
