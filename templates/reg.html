@@ -1,23 +1,42 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>User Registration</title>
 </head>
 <body>
-    <h1>Registration form</h1>
-    <form action="profilesave" method="POST">
+
+    <h1>Registration Form</h1>
+
+    <form action="{% url 'profilesave' %}" method="POST">
         {% csrf_token %}
-        <input type="text" name="first_name", placeholder="enter your first name">
+
+        <input type="text" name="first_name" placeholder="First Name" required>
         <br><br>
-        <input type="text" name="last_name" placeholder="enter your last name">
+
+        <input type="text" name="last_name" placeholder="Last Name" required>
         <br><br>
-        <input type="email" name="username" placeholder="enter your username">
+
+        <input type="email" name="username" placeholder="Email" required>
         <br><br>
-        <input type="password" name="password" placeholder="enter your password">
+
+        <input type="password" name="password" placeholder="Password" required>
         <br><br>
-        <button>Registration</button>
+
+        <input type="text" name="phone" placeholder="Phone Number">
+        <br><br>
+
+        <input type="text" name="city" placeholder="City">
+        <br><br>
+
+        <input type="text" name="state" placeholder="State">
+        <br><br>
+
+        <button type="submit">Register</button>
+
     </form>
+
 </body>
 </html>
