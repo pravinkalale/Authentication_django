@@ -5,6 +5,10 @@ from django.contrib import messages
 from django.contrib.auth import authenticate, login , logout
 from django.contrib.auth.decorators import login_required
 
+from django.db import transaction
+from .models import UserProfile
+
+
 # Create your views here.
 
 def home(request):
@@ -15,22 +19,43 @@ def reg(request):
 
 def profilesave(request):
     if request.method=="POST":
+        #Get data from registration form
         fn=request.POST.get("first_name", "").strip()
         ln=request.POST.get("last_name", "").strip()
         email=request.POST.get("username", "").strip().lower()
         ps=request.POST.get("password", "")
         
+        phone = request.POST.get("phone", "").strip()
+        city = request.POST.get("city", "").strip()
+        state = request.POST.get("state", "").strip()
+        
+        #Check required fields 
         if not fn or not ln or not email or not ps:
             return HttpResponse("All fields are required")
         
+        #Check duplicate email
         if User.objects.filter(username=email).exists():
             return HttpResponse("Email already registered")
         
+        #Password validation
         if len(ps) < 8:
             return HttpResponse("Password must contain at least 8 characters")
         
-        User.objects.create_user(first_name=fn,last_name=ln,username=email,password=ps)
-        # u1.set_password(ps)
+        #Save User and UserProfile together
+        with transaction.atomic():
+            
+            user= User.objects.create_user(
+                first_name=fn,
+                last_name=ln,
+                username=email,
+                password=ps)
+
+            UserProfile.objects.create(
+                user=user,
+                phone=phone,
+                city=city,
+                state=state
+            )
         
         
         return HttpResponse("Registered successfully")
