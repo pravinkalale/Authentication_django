@@ -1,0 +1,44 @@
+
+{% extends 'base.html' %}
+
+{% block title %}Home | AuthPro{% endblock %}
+
+{% block content %}
+
+<div class="text-center mt-5">
+
+    <h1 class="display-4 fw-bold">
+        Welcome to <span style="color: #7c3aed;">AuthPro</span>
+    </h1>
+
+    <p class="lead text-secondary mt-3">
+        A simple and secure User Authentication System
+        built with Python and Django.
+    </p>
+
+    {% if request.user.is_authenticated %}
+
+        <h5 class="mt-4">
+            Welcome, {{ request.user.first_name }}!
+        </h5>
+
+        <a href="{% url 'dashboard' %}" class="btn btn-purple btn-lg mt-3">
+            Go to Dashboard
+        </a>
+
+    {% else %}
+
+        <a href="{% url 'reg' %}" class="btn btn-purple btn-lg mt-3">
+            Get Started
+        </a>
+
+        <a href="{% url 'signin' %}"
+           class="btn btn-outline-secondary btn-lg mt-3">
+            Login
+        </a>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

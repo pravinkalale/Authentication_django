@@ -12,7 +12,7 @@ from .models import UserProfile
 # Create your views here.
 
 def home(request):
-    return HttpResponse("this is Authentication")
+    return render(request, "home.html")
 
 def reg(request):
     return render(request, "reg.html")

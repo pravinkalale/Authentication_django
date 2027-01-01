@@ -1,19 +1,70 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>Student Dashboard</title>
-</head>
-<body>
 
-    <h1>Welcome to Dashboard!</h1>
+{% extends 'base.html' %}
 
-    <h3>User Details</h3>
+{% block title %}Dashboard - AuthPro{% endblock %}
 
-    <p>First Name: {{ request.user.first_name }}</p>
-    <p>Last Name: {{ request.user.last_name }}</p>
-    <p>Username: {{ request.user.username }}</p>
+{% block content %}
 
-    <a href="/signout">Logout</a>
+<div class="container mt-4">
 
-</body>
-</html>
+    <!-- Welcome Section -->
+    <div class="mb-4">
+        <h2 class="fw-bold" style="color: #6c3fc5;">
+            Welcome, {{ request.user.first_name }}!
+        </h2>
+        <p class="text-muted">
+            Welcome to your AuthPro dashboard.
+        </p>
+    </div>
+
+    <!-- User Details Card -->
+    <div class="card shadow border-0 rounded-4">
+
+        <div class="card-body p-4">
+
+            <h4 class="fw-bold mb-4">
+                User Profile
+            </h4>
+
+            <div class="mb-3">
+                <label class="text-muted">First Name</label>
+                <p class="fw-semibold">
+                    {{ request.user.first_name }}
+                </p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-muted">Last Name</label>
+                <p class="fw-semibold">
+                    {{ request.user.last_name }}
+                </p>
+            </div>
+
+            <div class="mb-3">
+                <label class="text-muted">Email / Username</label>
+                <p class="fw-semibold">
+                    {{ request.user.username }}
+                </p>
+            </div>
+
+            <div class="d-flex gap-2 flex-wrap mt-4">
+
+                <a href="{% url 'reset' %}"
+                   class="btn text-white"
+                   style="background-color: #6c3fc5;">
+                    Change Password
+                </a>
+
+                <a href="/signout"
+                   class="btn btn-outline-danger">
+                    Logout
+                </a>
+
+            </div>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
